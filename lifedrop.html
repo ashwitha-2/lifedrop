@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LifeDrop – Blood Donation Awareness Portal</title>
+<style>
+:root{--bg:#fff8f7;--card:#ffffff;--text:#2a1b1b;--muted:#6f5c5c;--red:#c62828;--red2:#e53935;--line:#f0d9d6;--soft:#fdecea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1112;--card:#251819;--text:#f6e9e8;--muted:#b9a2a1;--red:#ff6b6b;--red2:#e53935;--line:#40292a;--soft:#321e1f}}
+:root[data-theme="dark"]{--bg:#1a1112;--card:#251819;--text:#f6e9e8;--muted:#b9a2a1;--red:#ff6b6b;--red2:#e53935;--line:#40292a;--soft:#321e1f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 16px;gap:8px}
+.logo{font-weight:800;color:var(--red);font-size:1.2rem}
+nav a{color:var(--text);text-decoration:none;margin-left:14px;font-size:.92rem}
+nav a:hover{color:var(--red)}
+.hero{text-align:center;padding:48px 16px;background:linear-gradient(135deg,#b71c1c,#e53935);color:#fff}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.6rem)}
+.hero p{max-width:620px;margin:0 auto 20px;opacity:.95}
+.btn{display:inline-block;background:var(--red2);color:#fff;border:0;padding:12px 24px;border-radius:999px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none}
+.hero .btn{background:#fff;color:#b71c1c}
+section{max-width:1000px;margin:0 auto;padding:36px 16px}
+h2{color:var(--red);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:1.05rem}
+.stat{font-size:1.8rem;font-weight:800;color:var(--red)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:480px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem}
+th{background:var(--soft);color:var(--red)}
+.bg{display:inline-block;min-width:38px;text-align:center;background:var(--red2);color:#fff;border-radius:8px;padding:2px 8px;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:6px 14px;border-radius:999px;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--red2);color:#fff;border-color:var(--red2)}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{font-size:.88rem;font-weight:600;display:block;margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--red2)}
+.full{grid-column:1/-1}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400}
+.chk input{width:auto;margin-top:4px}
+.msg{grid-column:1/-1;padding:10px 12px;border-radius:8px;display:none;font-weight:600}
+.msg.ok{display:block;background:#e6f4ea;color:#1b5e20}
+.msg.err{display:block;background:#fdecea;color:#b71c1c}
+ul.tips{padding-left:20px;margin:0}
+footer{text-align:center;padding:24px 16px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">🩸 LifeDrop</span>
+  <nav><a href="#about">Why Donate</a><a href="#groups">Blood Groups</a><a href="#donors">Donors</a><a href="#register">Register</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Donate Blood, Save Lives</h1>
+  <p>One donation can save up to three lives. Join our community of donors and be a hero for someone in need.</p>
+  <a class="btn" href="#register">Become a Donor</a>
+</div>
+
+<section id="about">
+  <h2>Why Donate Blood?</h2>
+  <p class="sub">Blood cannot be manufactured – it can only come from generous donors.</p>
+  <div class="grid">
+    <div class="card"><div class="stat">1 in 7</div><h3>Hospital patients</h3><p>need blood during treatment.</p></div>
+    <div class="card"><div class="stat">3 lives</div><h3>Per donation</h3><p>Whole blood is split into red cells, plasma and platelets.</p></div>
+    <div class="card"><div class="stat">10 min</div><h3>Quick process</h3><p>The actual donation takes about 10–15 minutes.</p></div>
+    <div class="card"><div class="stat">56 days</div><h3>Safe gap</h3><p>Men and women can usually donate again after 8 weeks.</p></div>
+  </div>
+  <h3 style="margin-top:24px">Who can donate?</h3>
+  <ul class="tips">
+    <li>Age 18–65 years and weight at least 50 kg</li>
+    <li>Hemoglobin at least 12.5 g/dL</li>
+    <li>In good health, with no fever or infection</li>
+    <li>Not donated blood in the last 3 months</li>
+  </ul>
+</section>
+
+<section id="groups">
+  <h2>Blood Groups &amp; Compatibility</h2>
+  <p class="sub">Know who can give to whom.</p>
+  <div class="scroll">
+  <table>
+    <tr><th>Group</th><th>Can donate to</th><th>Can receive from</th></tr>
+    <tr><td><span class="bg">A+</span></td><td>A+, AB+</td><td>A+, A−, O+, O−</td></tr>
+    <tr><td><span class="bg">A−</span></td><td>A+, A−, AB+, AB−</td><td>A−, O−</td></tr>
+    <tr><td><span class="bg">B+</span></td><td>B+, AB+</td><td>B+, B−, O+, O−</td></tr>
+    <tr><td><span class="bg">B−</span></td><td>B+, B−, AB+, AB−</td><td>B−, O−</td></tr>
+    <tr><td><span class="bg">AB+</span></td><td>AB+ only</td><td>All groups (universal recipient)</td></tr>
+    <tr><td><span class="bg">AB−</span></td><td>AB+, AB−</td><td>A−, B−, AB−, O−</td></tr>
+    <tr><td><span class="bg">O+</span></td><td>A+, B+, AB+, O+</td><td>O+, O−</td></tr>
+    <tr><td><span class="bg">O−</span></td><td>All groups (universal donor)</td><td>O− only</td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="donors">
+  <h2>Registered Donors</h2>
+  <p class="sub">Filter by blood group to find a donor. <span id="count"></span></p>
+  <div class="filters" id="filters"></div>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Name</th><th>Group</th><th>City</th><th>Age</th><th>Phone</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+  </div>
+</section>
+
+<section id="register">
+  <h2>Donor Registration</h2>
+  <p class="sub">Fill in your details to join the donor list.</p>
+  <form id="form" novalidate>
+    <div><label for="name">Full name *</label><input id="name" required placeholder="Your name"></div>
+    <div><label for="age">Age *</label><input id="age" type="number" min="1" max="100" required></div>
+    <div><label for="gender">Gender *</label>
+      <select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+    <div><label for="group">Blood group *</label>
+      <select id="group" required><option value="">Select</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option><option>O+</option><option>O−</option></select></div>
+    <div><label for="phone">Phone *</label><input id="phone" type="tel" required placeholder="10-digit number"></div>
+    <div><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+    <div><label for="city">City *</label><input id="city" required></div>
+    <div><label for="last">Last donation date</label><input id="last" type="date"></div>
+    <label class="chk full"><input type="checkbox" id="agree"> I confirm the details are correct and I am willing to donate blood when needed.</label>
+    <div class="msg" id="msg"></div>
+    <div class="full"><button class="btn" type="submit">Register as Donor</button></div>
+  </form>
+</section>
+
+<footer>© 2026 LifeDrop Blood Donation Awareness Portal · Sample project – donor data is demo data and is not stored.</footer>
+
+<script>
+const groups=["All","A+","A−","B+","B−","AB+","AB−","O+","O−"];
+const donors=[
+ {name:"Aarav Sharma",group:"O+",city:"Delhi",age:28,phone:"98xxxxxx01"},
+ {name:"Priya Nair",group:"A+",city:"Kochi",age:25,phone:"97xxxxxx02"},
+ {name:"Rahul Verma",group:"B+",city:"Mumbai",age:32,phone:"99xxxxxx03"},
+ {name:"Sneha Reddy",group:"AB−",city:"Hyderabad",age:30,phone:"98xxxxxx04"},
+ {name:"Mohammed Irfan",group:"O−",city:"Chennai",age:35,phone:"96xxxxxx05"},
+ {name:"Anita Das",group:"A−",city:"Kolkata",age:27,phone:"97xxxxxx06"}
+];
+let active="All";
+const $=id=>document.getElementById(id);
+function renderFilters(){
+  $("filters").innerHTML="";
+  groups.forEach(g=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="chip"+(g===active?" on":"");b.textContent=g;
+    b.onclick=()=>{active=g;renderFilters();renderList();};
+    $("filters").appendChild(b);
+  });
+}
+function renderList(){
+  const rows=donors.filter(d=>active==="All"||d.group===active);
+  $("count").textContent="Showing "+rows.length+" of "+donors.length+".";
+  $("list").innerHTML=rows.length?"":'<tr><td colspan="5">No donors found for this group yet.</td></tr>';
+  rows.forEach(d=>{
+    const tr=document.createElement("tr");
+    [d.name,null,d.city,d.age,d.phone].forEach((v,i)=>{
+      const td=document.createElement("td");
+      if(i===1){const s=document.createElement("span");s.className="bg";s.textContent=d.group;td.appendChild(s);}
+      else td.textContent=v;
+      tr.appendChild(td);
+    });
+    $("list").appendChild(tr);
+  });
+}
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const m=$("msg");
+  const v=id=>$(id).value.trim();
+  const age=+v("age");
+  let err="";
+  if(!v("name")||!v("age")||!v("gender")||!v("group")||!v("phone")||!v("city")) err="Please fill all required fields.";
+  else if(age<18||age>65) err="Donors must be between 18 and 65 years old.";
+  else if(!/^\d{10}$/.test(v("phone"))) err="Enter a valid 10-digit phone number.";
+  else if(v("email")&&!/^\S+@\S+\.\S+$/.test(v("email"))) err="Enter a valid email address.";
+  else if(!$("agree").checked) err="Please confirm the declaration.";
+  if(err){m.className="msg err";m.textContent=err;return;}
+  const p=v("phone");
+  donors.unshift({name:v("name"),group:v("group"),city:v("city"),age:age,phone:p.slice(0,2)+"xxxxxx"+p.slice(-2)});
+  m.className="msg ok";m.textContent="Thank you, "+v("name")+"! You are now registered as a donor.";
+  e.target.reset();active="All";renderFilters();renderList();
+});
+renderFilters();renderList();
+</script>
+</body>
+</html>
